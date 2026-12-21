@@ -19,7 +19,7 @@
 - [`assets/css/style.css`](assets/css/style.css): estilos completos (tema claro/escuro e layout responsivo mobile-first).
 - [`content/marca.md`](content/marca.md): página de identidade visual (`/marca/`).
 - [`static/`](static/): fontes self-hosted (`Space Grotesk` e `DM Sans`), favicons, logo oficial, foto da comunidade e [`CNAME`](static/CNAME).
-- [`socials/`](socials/README.md): kit de artes para redes sociais (Discord, YouTube, LinkedIn, Twitter/Bluesky/Mastodon e Open Graph — mantido fora do build público do Hugo).
+- [`socials/`](socials/README.md): kit de artes para redes sociais (Discord, YouTube, LinkedIn, Twitter/Bluesky/Mastodon e Open Graph, mantido fora do build público do Hugo).
 - [`.github/workflows/github-pages.yml`](.github/workflows/github-pages.yml): workflow de build e deploy automático no GitHub Pages ao fazer push na branch `main`.
 
 ## Como contribuir
