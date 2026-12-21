@@ -1,0 +1,22 @@
+baseURL = "https://androiddevbr.org/"
+locale = "pt-BR"
+defaultContentLanguage = "pt-br"
+title = "Android Dev BR"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "A comunidade brasileira para pessoas desenvolvedoras de Android, Kotlin e muito mais. Participe do nosso Discord, vagas, materiais de estudo e iniciativas."
+  discord = "https://discord.gg/crT9ByDcP"
+  github = "https://github.com/androiddevbr"
+  codeOfConduct = "https://github.com/androiddevbr/codigo-de-conduta"
+
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "LLMS"]

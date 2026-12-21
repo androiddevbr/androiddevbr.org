@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ if .IsHome }}{{ site.Title }} | Comunidade Brasileira de Android{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+    {{- $desc := .Description | default site.Params.description | plainify | truncate 160 -}}
+    <meta name="description" content="{{ $desc }}" />
+    <meta name="theme-color" content="#081c15" />
+    <link rel="canonical" href="{{ .Permalink }}" />
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}" />
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ "favicon-48x48.png" | relURL }}" />
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ "favicon-96x96.png" | relURL }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}" />
+
+    {{- $ogImage := "images/og-cover.png" | absURL -}}
+    <meta property="og:site_name" content="{{ site.Title }}" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} | Comunidade Brasileira de Android{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}" />
+    <meta property="og:description" content="{{ $desc }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }} | Comunidade Brasileira de Android{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}" />
+    <meta name="twitter:description" content="{{ $desc }}" />
+    <meta name="twitter:image" content="{{ $ogImage }}" />
+
+    <script>
+    (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var apply = function () {
+            var override = localStorage.getItem("adbr-theme");
+            var dark = override ? override === "dark" : mq.matches;
+            if (dark) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        };
+        apply();
+        if (mq.addEventListener) mq.addEventListener("change", apply);
+    })();
+    </script>
+
+    <link rel="preload" href="{{ "fonts/space-grotesk.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{{ "fonts/dm-sans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+
+    {{- $css := resources.Get "css/style.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+
+    {{- if .IsHome }}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "{{ site.Title }}",
+          "url": "{{ site.BaseURL }}",
+          "inLanguage": "pt-BR",
+          "description": "{{ site.Params.description }}"
+        },
+        {
+          "@type": "Organization",
+          "name": "{{ site.Title }}",
+          "url": "{{ site.BaseURL }}",
+          "logo": "{{ "images/logo.png" | absURL }}",
+          "description": "{{ site.Params.description }}",
+          "sameAs": [
+            "https://github.com/androiddevbr",
+            "https://discord.gg/crT9ByDcP",
+            "https://www.youtube.com/channel/UC3UIetA7QQJNyt25BXcUALA",
+            "https://medium.com/android-dev-br"
+          ]
+        }
+      ]
+    }
+    </script>
+    {{- end }}
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="{{ "/" | relURL }}">
+                <img src="{{ "images/logo.png" | relURL }}" alt="" width="32" height="32" aria-hidden="true" />
+                <span>Android Dev BR</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navegação principal">
+                <a href="{{ "/#quem-somos" | relURL }}">Quem somos</a>
+                <a href="{{ "/#iniciativas" | relURL }}">Iniciativas</a>
+                <a href="{{ "/#conduta" | relURL }}">Comunidade</a>
+                <a class="nav-cta" href="{{ site.Params.discord }}" target="_blank" rel="noopener">Discord</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+                <button type="button" class="icon-btn menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+                    <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                    <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile" hidden>
+            <div class="wrap mobile-nav-inner">
+                <a href="{{ "/#quem-somos" | relURL }}">Quem somos</a>
+                <a href="{{ "/#iniciativas" | relURL }}">Iniciativas</a>
+                <a href="{{ "/#conduta" | relURL }}">Comunidade segura</a>
+                <a href="{{ site.Params.codeOfConduct }}" target="_blank" rel="noopener">Código de Conduta &#8599;</a>
+                <a class="btn btn-primary mobile-discord" href="{{ site.Params.discord }}" target="_blank" rel="noopener">Entrar no Discord</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        {{- block "main" . }}{{- end }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div class="footer-brand">
+                <img src="{{ "images/logo.png" | relURL }}" alt="" width="26" height="26" aria-hidden="true" />
+                <span><a href="{{ "/marca/#licenca" | relURL }}">&copy; {{ now.Year }} Android Dev BR</a> · <a href="{{ "/marca/" | relURL }}">Marca</a> · <a href="{{ site.Params.codeOfConduct }}" target="_blank" rel="noopener">Código de Conduta</a></span>
+            </div>
+            <div class="footer-links">
+                <a href="{{ site.Params.discord }}" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+                    <span>Discord</span>
+                </a>
+                <a href="{{ site.Params.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.youtube.com/channel/UC3UIetA7QQJNyt25BXcUALA" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://medium.com/android-dev-br" target="_blank" rel="noopener" aria-label="Medium" title="Medium">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                    <span>Medium</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var toggle = document.getElementById("theme-toggle");
+        if (toggle) {
+            toggle.addEventListener("click", function () {
+                var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                var nextDark = !isDark;
+                if (nextDark) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                } else {
+                    document.documentElement.removeAttribute("data-theme");
+                }
+                if (nextDark === mq.matches) {
+                    localStorage.removeItem("adbr-theme");
+                } else {
+                    localStorage.setItem("adbr-theme", nextDark ? "dark" : "light");
+                }
+            });
+        }
+
+        var btn = document.querySelector(".menu-toggle");
+        var nav = document.getElementById("mobile-nav");
+        if (btn && nav) {
+            function setOpen(open) {
+                btn.setAttribute("aria-expanded", String(open));
+                nav.hidden = !open;
+            }
+            btn.addEventListener("click", function () { setOpen(nav.hidden); });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && !nav.hidden) setOpen(false);
+            });
+            document.addEventListener("click", function (e) {
+                if (!nav.hidden && !e.target.closest(".site-header")) setOpen(false);
+            });
+            nav.querySelectorAll("a").forEach(function (a) {
+                a.addEventListener("click", function () { setOpen(false); });
+            });
+        }
+
+        // Scroll-spy for single-page section links
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href*="#"], .mobile-nav a[href*="#"]'));
+        var sectionIds = ["quem-somos", "iniciativas", "conduta"];
+        var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if (sections.length && navLinks.length) {
+            function setActive(id) {
+                navLinks.forEach(function (link) {
+                    var active = id && link.getAttribute("href").indexOf("#" + id) !== -1;
+                    link.classList.toggle("active", Boolean(active));
+                    if (active) link.setAttribute("aria-current", "location");
+                    else link.removeAttribute("aria-current");
+                });
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            }, { rootMargin: "-30% 0px -55% 0px" });
+            sections.forEach(function (sec) { observer.observe(sec); });
+            navLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    var hash = (link.getAttribute("href") || "").split("#")[1];
+                    if (hash) setActive(hash);
+                });
+            });
+            window.addEventListener("scroll", function () {
+                if (window.scrollY < 160) setActive("");
+            }, { passive: true });
+        }
+    })();
+    </script>
+</body>
+</html>

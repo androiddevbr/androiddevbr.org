@@ -1,0 +1,16 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+A Android Dev BR é uma comunidade brasileira para pessoas desenvolvedoras e estudantes de Android, Kotlin e tecnologia mobile.
+
+## Iniciativas
+{{ range hugo.Data.initiatives }}
+- **{{ .title }}**{{ with .badge }} ({{ . }}){{ end }}: {{ .description }} -> {{ .url }}
+{{- end }}
+
+## Comunidade e Conduta
+
+- Código de Conduta: {{ site.Params.codeOfConduct }}
+- Discord oficial: {{ site.Params.discord }}
+- GitHub: {{ site.Params.github }}
