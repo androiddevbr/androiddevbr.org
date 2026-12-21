@@ -1,9 +1,24 @@
 name: Build & Deploy
 
 on:
+  # Publica automaticamente a cada push na branch main.
+  # Comente/descomente o bloco abaixo para desativar/ativar.
   push:
     branches:
       - main
+
+  # Publica automaticamente em agenda recorrente (desativado por padrao). Horarios em UTC.
+  # Minuto fora de pico (:17) evita filas no inicio da hora no GitHub Actions.
+  # Presets:
+  #   Diario  (09:17 UTC):        '17 9 * * *'
+  #   Semanal (Seg 09:17 UTC):    '17 9 * * 1'
+  #   Mensal  (Dia 1 09:17 UTC):  '17 9 1 * *'
+  # Nota: o GitHub pausa workflows agendados apos 60 dias sem commits.
+  # Comente/descomente o bloco abaixo para desativar/ativar.
+  # schedule:
+  #   - cron: '17 9 * * *'
+
+  # Publicacao manual a qualquer momento em Actions -> Build & Deploy -> Run workflow.
   workflow_dispatch:
 
 permissions:
