@@ -11,20 +11,6 @@
   <a href="https://github.com/androiddevbr/androiddevbr.org">Repositório</a>
 </p>
 
-## Desenvolvimento local
-
-Requer [Hugo Extended](https://gohugo.io/installation/) (`v0.172+`):
-
-```bash
-hugo server
-```
-
-Build de produção:
-
-```bash
-hugo --gc --minify
-```
-
 ## Estrutura do projeto
 
 - [`hugo.toml`](hugo.toml): configuração principal, URLs da comunidade (`discord`, `github`, `codeOfConduct`) e formatos de saída (`HTML`, `llms.txt`).
