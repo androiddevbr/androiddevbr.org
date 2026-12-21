@@ -1,6 +1,15 @@
-# Android Dev BR (`androiddevbr.org`)
+<p align="center">
+  <img src="static/images/logo.png" alt="Logo Android Dev BR" width="96" height="96" />
+</p>
 
-Site oficial da comunidade [Android Dev BR](https://androiddevbr.org/), construído com [Hugo](https://gohugo.io/) e publicado automaticamente no GitHub Pages.
+<h1 align="center">Android Dev BR</h1>
+
+<p align="center">
+  Site oficial da comunidade <a href="https://androiddevbr.org/">Android Dev BR</a>, construído com <a href="https://gohugo.io/">Hugo</a> e publicado no GitHub Pages.<br />
+  <a href="https://androiddevbr.org/">androiddevbr.org</a> ·
+  <a href="https://discord.gg/crT9ByDcP">Discord</a> ·
+  <a href="https://github.com/androiddevbr/androiddevbr.org">Repositório</a>
+</p>
 
 ## Desenvolvimento local
 
@@ -29,7 +38,7 @@ hugo --gc --minify
 
 ## Como contribuir
 
-1. Para adicionar, editar ou arquivar uma iniciativa, altere [`data/initiatives.yaml`](data/initiatives.yaml) e abra um Pull Request.
+1. Para adicionar, editar ou arquivar uma iniciativa, altere [`data/initiatives.yaml`](data/initiatives.yaml) e abra um Pull Request em [`androiddevbr/androiddevbr.org`](https://github.com/androiddevbr/androiddevbr.org).
 2. Siga o [Código de Conduta](https://github.com/androiddevbr/codigo-de-conduta) da comunidade.
 
 ## Licença
