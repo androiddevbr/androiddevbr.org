@@ -30,24 +30,6 @@
   url: "https://github.com/androiddevbr"
   cta: "Explorar GitHub"
 
-- title: "Mural de Vagas"
-  icon: "briefcase"
-  badge: "Em breve"
-  coming_soon: true
-  description: "Vagas de desenvolvimento Android para todos os níveis, no Brasil e no exterior, presenciais ou remotas."
-
-- title: "Podcast"
-  icon: "mic"
-  badge: "Em breve"
-  coming_soon: true
-  description: "Episódios e conversas sobre desenvolvimento Android, carreira, arquitetura e a comunidade brasileira."
-
-- title: "Newsletter"
-  icon: "mail"
-  badge: "Em breve"
-  coming_soon: true
-  description: "Informativos da comunidade com novidades, links selecionados e eventos do ecossistema Android."
-
 - title: "Slack"
   icon: "slack"
   badge: "Descontinuado"
@@ -55,3 +37,24 @@
   description: "Nosso antigo espaço de conversas foi descontinuado. Hoje a comunidade se reúne no servidor do Discord."
   url: "https://discord.gg/crT9ByDcP"
   cta: "Ir para o Discord"
+
+- title: "Mural de Vagas"
+  icon: "briefcase"
+  badge: "Em breve"
+  coming_soon: true
+  hidden: true
+  description: "Vagas de desenvolvimento Android para todos os níveis, no Brasil e no exterior, presenciais ou remotas."
+
+- title: "Podcast"
+  icon: "mic"
+  badge: "Em breve"
+  coming_soon: true
+  hidden: true
+  description: "Episódios e conversas sobre desenvolvimento Android, carreira, arquitetura e a comunidade brasileira."
+
+- title: "Newsletter"
+  icon: "mail"
+  badge: "Em breve"
+  coming_soon: true
+  hidden: true
+  description: "Informativos da comunidade com novidades, links selecionados e eventos do ecossistema Android."

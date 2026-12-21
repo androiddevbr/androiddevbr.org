@@ -38,6 +38,8 @@ hugo --gc --minify
 
 ## Como contribuir
 
+Veja o guia completo em [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 1. Para adicionar, editar ou arquivar uma iniciativa, altere [`data/initiatives.yaml`](data/initiatives.yaml) e abra um Pull Request em [`androiddevbr/androiddevbr.org`](https://github.com/androiddevbr/androiddevbr.org).
 2. Siga o [Código de Conduta](https://github.com/androiddevbr/codigo-de-conduta) da comunidade.
 
