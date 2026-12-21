@@ -2,10 +2,7 @@
 <section class="hero">
     <div class="wrap hero-grid">
         <div class="hero-copy">
-            <span class="hero-pill">
-                <span class="pill-dot" aria-hidden="true"></span>
-                Comunidade Brasileira de Android
-            </span>
+            <p class="hero-eyebrow">Comunidade Brasileira de Android</p>
             <h1>Android, Kotlin e muito mais.</h1>
             <p class="hero-lead">
                 Um espaço aberto para pessoas desenvolvedoras e estudantes de Android de todo o Brasil trocarem experiências, aprenderem juntas e construírem carreira.
@@ -37,12 +34,6 @@
             <p>
                 Nosso propósito é aproximar pessoas, incentivar a troca de conhecimento técnico, divulgar oportunidades e manter discussões relevantes em português sobre o ecossistema Android e Kotlin.
             </p>
-            <div class="about-tags">
-                <span>Android &amp; Kotlin</span>
-                <span>Todos os níveis</span>
-                <span>100% comunitária</span>
-                <span>Aberta e gratuita</span>
-            </div>
         </div>
         <figure class="about-photo">
             <img src="{{ "images/community.jpg" | relURL }}" alt="Encontro da comunidade Android Dev BR no Android Fest" width="1600" height="825" loading="lazy" />
@@ -107,28 +98,30 @@
 
 <section class="section" id="conduta">
     <div class="wrap">
-        <header class="section-head">
-            <p class="eyebrow">Comunidade segura</p>
-            <h2>Um espaço acolhedor para todas as pessoas</h2>
-            <p class="section-lead">Nossa comunidade é construída com respeito, inclusão e responsabilidade.</p>
-        </header>
+        <div class="conduct-grid">
+            <div class="conduct-intro">
+                <p class="eyebrow">Comunidade segura</p>
+                <h2>Um espaço acolhedor para todas as pessoas</h2>
+                <p class="section-lead">Nossa comunidade é construída com respeito, inclusão e responsabilidade em todos os canais e eventos.</p>
+                <div class="conduct-actions">
+                    <a class="btn btn-secondary" href="{{ site.Params.codeOfConduct }}" target="_blank" rel="noopener">Ler Código de Conduta &#8599;</a>
+                </div>
+            </div>
 
-        <div class="values-grid">
-            <div class="value-card">
-                <span class="value-num">01</span>
-                <h3>Diversidade e inclusão</h3>
-                <p>Adotamos tolerância zero para assédio, perseguições ou discriminação, respeitando os limites e a identidade de cada pessoa.</p>
-            </div>
-            <div class="value-card">
-                <span class="value-num">02</span>
-                <h3>Segurança e apoio</h3>
-                <p>Cultivamos uma rede de suporte e encorajamento para todas as pessoas e suas formas de expressão de maneira responsável.</p>
-            </div>
-            <div class="value-card">
-                <span class="value-num">03</span>
-                <h3>Código de Conduta</h3>
-                <p>Prezamos pelo bom senso e pela boa conduta. Nosso código de conduta guia todas as interações nos canais e eventos da comunidade.</p>
-            </div>
+            <ul class="conduct-list">
+                <li>
+                    <h3>Diversidade e inclusão</h3>
+                    <p>Adotamos tolerância zero para assédio, perseguições ou discriminação, respeitando os limites e a identidade de cada pessoa.</p>
+                </li>
+                <li>
+                    <h3>Segurança e apoio</h3>
+                    <p>Cultivamos uma rede de suporte e encorajamento para todas as pessoas e suas formas de expressão de maneira responsável.</p>
+                </li>
+                <li>
+                    <h3>Boa conduta</h3>
+                    <p>Prezamos pelo bom senso e pela boa conduta. Nosso código de conduta guia todas as interações na comunidade.</p>
+                </li>
+            </ul>
         </div>
 
         <div class="cta-banner">
@@ -138,7 +131,7 @@
             </div>
             <div class="cta-actions">
                 <a class="btn btn-primary" href="{{ site.Params.discord }}" target="_blank" rel="noopener">Entrar no Discord</a>
-                <a class="btn btn-outline-light" href="{{ site.Params.codeOfConduct }}" target="_blank" rel="noopener">Ler Código de Conduta</a>
+                <a class="btn btn-outline-light" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
             </div>
         </div>
     </div>

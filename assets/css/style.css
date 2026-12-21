@@ -296,12 +296,10 @@ button:focus-visible {
 
 /* Hero */
 .hero {
-    background:
-        radial-gradient(circle at 82% 24%, rgba(61, 220, 132, 0.22), transparent 44%),
-        radial-gradient(circle at 18% 85%, rgba(234, 179, 8, 0.14), transparent 40%),
-        var(--hero-bg);
+    background: var(--hero-bg);
     color: var(--hero-ink);
     padding: 76px 0 84px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hero-grid {
@@ -311,25 +309,14 @@ button:focus-visible {
     gap: 48px;
 }
 
-.hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(61, 220, 132, 0.12);
-    border: 1px solid rgba(61, 220, 132, 0.3);
+.hero-eyebrow {
+    margin: 0 0 16px;
+    font-family: var(--display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     color: var(--green-bright);
-    font-size: 0.84rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-.pill-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
 }
 
 .hero h1 {
@@ -557,11 +544,48 @@ button:focus-visible {
 .init-link:hover { text-decoration: underline; }
 
 /* Values & Code of Conduct */
-.values-grid {
+.conduct-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-bottom: 48px;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+    margin-bottom: 56px;
+}
+
+.conduct-intro h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+}
+
+.conduct-actions {
+    margin-top: 24px;
+}
+
+.conduct-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.conduct-list li {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.conduct-list li:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.conduct-list h3 {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+}
+
+.conduct-list p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
 }
 
 .value-card {
@@ -569,26 +593,6 @@ button:focus-visible {
     background: var(--bg-tinted);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-}
-
-.value-num {
-    display: inline-block;
-    font-family: var(--display);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--green);
-    margin-bottom: 12px;
-}
-
-.value-card h3 {
-    margin: 0 0 10px;
-    font-size: 1.22rem;
-}
-
-.value-card p {
-    margin: 0;
-    color: var(--ink-muted);
-    font-size: 0.96rem;
 }
 
 /* Bottom CTA banner */
@@ -599,9 +603,7 @@ button:focus-visible {
     gap: 28px;
     padding: 40px 42px;
     border-radius: 20px;
-    background:
-        radial-gradient(circle at 90% 20%, rgba(61, 220, 132, 0.24), transparent 45%),
-        var(--hero-bg);
+    background: var(--hero-bg);
     color: var(--hero-ink);
 }
 
@@ -706,7 +708,8 @@ button:focus-visible {
 /* Responsive */
 @media (max-width: 920px) {
     .hero-grid,
-    .about-grid {
+    .about-grid,
+    .conduct-grid {
         grid-template-columns: 1fr;
         gap: 36px;
     }
